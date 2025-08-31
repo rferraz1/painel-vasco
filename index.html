@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Análise de Jogadores do Vasco da Gama</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#F5F5F5] min-h-screen">
+    <div id="alertMessage" class="alert-message hidden"></div>
+    <div class="container mx-auto p-4 md:p-8 relative z-10">
+        <header class="flex flex-col md:flex-row justify-between items-center bg-black rounded-2xl p-6 md:p-8 mb-8 shadow-lg">
+    <div class="flex items-center space-x-4 mb-4 md:mb-0">
+        <h1 class="text-xl md:text-3xl font-bold text-white">
+            <span class="vasco-text-red">CRVG</span> - Painel de Análise | Sub20
+        </h1>
+    </div>
+    <button id="addPlayerBtn" class="btn btn-primary" disabled>
+        Adicionar Novo Jogador
+    </button>
+</header>
+
+        <div id="loadingMessage" class="text-center text-white text-lg font-bold mb-4">
+            Carregando...
+        </div>
+
+        <div id="playerListSection" class="hidden">
+            <main class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-8" id="playerList"></main>
+            <div id="noPlayersMessage" class="hidden text-center text-white mt-10">
+                <p class="text-xl font-medium">Nenhum jogador encontrado. Adicione um novo jogador para começar a análise!</p>
+            </div>
+        </div>
+
+        <div id="playerFormSection" class="hidden max-w-lg mx-auto section-card">
+            <button id="backToPlayersBtn1" class="mb-4 text-gray-500 hover:text-gray-800">&larr; Voltar para a lista</button>
+            <h2 class="text-2xl font-bold mb-4" id="formTitle">Adicionar Novo Jogador</h2>
+            <form id="playerForm">
+                <input type="hidden" id="playerId">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1" for="playerName">Nome do Jogador</label>
+                    <input type="text" id="playerName" name="playerName" class="w-full p-3 rounded-lg border border-gray-300" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1" for="playerPos">Posição</label>
+                    <select id="playerPos" name="playerPos" class="w-full p-3 rounded-lg border border-gray-300" required>
+                        <option value="">Selecione uma posição</option>
+                        <option value="Goleiro">Goleiro</option>
+                        <option value="Zagueiro">Zagueiro</option>
+                        <option value="Lateral Direito">Lateral Direito</option>
+                        <option value="Lateral Esquerdo">Lateral Esquerdo</option>
+                        <option value="Volante">Volante</option>
+                        <option value="Meia-central">Meia-central</option>
+                        <option value="Meia-atacante">Meia-atacante</option>
+                        <option value="Ponta Direita">Ponta Direita</option>
+                        <option value="Ponta Esquerda">Ponta Esquerda</option>
+                        <option value="Centroavante">Centroavante</option>
+                    </select>
+                </div>
+                <div class="flex justify-end space-x-4 mt-4">
+                    <button type="button" id="closeFormBtn" class="btn bg-gray-300 text-gray-800">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Salvar Jogador</button>
+                </div>
+            </form>
+            <div id="firebaseStatusMessage" class="mt-4 text-center text-sm font-medium text-red-600 hidden">
+                A aplicação não está conectada ao banco de dados.
+            </div>
+        </div>
+
+        <div id="playerStatsSection" class="hidden max-w-4xl mx-auto section-card">
+            <button id="backToPlayersBtn2" class="mb-4 text-gray-500 hover:text-gray-800">&larr; Voltar para a lista</button>
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold" id="statsPlayerName"></h2>
+                <button id="addSessionBtn" class="btn btn-primary text-sm">Adicionar Análise</button>
+            </div>
+            
+            <div id="scoutingNotesContainer" class="mt-8">
+                <h3 class="text-xl font-bold mb-4">Análises de Scout</h3>
+                <div id="scoutingNotesList" class="space-y-4"></div>
+                <div id="noNotesMessage" class="hidden text-center text-gray-500 mt-10">
+                    <p class="text-lg font-medium">Nenhuma análise encontrada para este jogador.</p>
+                </div>
+            </div>
+            
+            <form id="sessionForm" class="hidden mt-8">
+                <h3 class="text-xl font-bold mb-4">Adicionar Nova Análise</h3>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1" for="gameName">Nome do Jogo</label>
+                    <input type="text" id="gameName" name="gameName" class="w-full p-3 rounded-lg border border-gray-300">
+                </div>
+                <div class="grid grid-cols-2 gap-4" id="metricsForm">
+                </div>
+                <div class="flex justify-end space-x-4 mt-4">
+                    <button type="button" id="closeSessionFormBtn" class="btn bg-gray-300 text-gray-800">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="saveSessionBtn">Salvar Análise</button>
+                </div>
+            </form>
+
+            <div class="flex justify-end space-x-4 mt-8">
+                <button id="deletePlayerBtn" class="btn bg-[#C41E3A] text-white hover:bg-red-700">Excluir Jogador</button>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="main.js"></script>
+    <script>
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        window.firebaseConfig = firebaseConfig;
+        window.appId = appId;
+        window.initialAuthToken = initialAuthToken;
+    </script>
+</body>
+</html>
